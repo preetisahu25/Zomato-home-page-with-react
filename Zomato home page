@@ -1,0 +1,83 @@
+import React from "react";
+import { Search, MapPin } from "lucide-react";
+
+export default function ZomatoHome() {
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navbar */}
+      <nav className="flex justify-between items-center px-8 py-4 shadow-md">
+        <h1 className="text-2xl font-bold text-red-500">Zomato</h1>
+        <div className="space-x-6 text-gray-700">
+          <button>Login</button>
+          <button className="bg-red-500 text-white px-4 py-2 rounded-xl">Sign Up</button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="flex flex-col items-center justify-center text-center py-20 bg-gradient-to-r from-red-400 to-red-600 text-white">
+        <h2 className="text-4xl font-bold mb-4">Discover the best food & drinks</h2>
+        <p className="mb-6">Order from your favorite restaurants near you</p>
+
+        {/* Search Bar */}
+        <div className="flex bg-white rounded-2xl shadow-lg overflow-hidden w-2/3">
+          <div className="flex items-center px-4 text-gray-500">
+            <MapPin size={20} />
+            <input
+              type="text"
+              placeholder="Enter location"
+              className="outline-none px-2 py-3"
+            />
+          </div>
+          <div className="flex items-center border-l px-4 flex-1">
+            <Search size={20} className="text-gray-500" />
+            <input
+              type="text"
+              placeholder="Search for restaurant, cuisine or dish"
+              className="outline-none px-2 py-3 w-full"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Categories */}
+      <div className="px-10 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { title: "Order Online", desc: "Stay home and order to your doorstep" },
+          { title: "Dining", desc: "View the city's favourite dining venues" },
+          { title: "Nightlife", desc: "Explore the city’s top nightlife outlets" }
+        ].map((item, index) => (
+          <div key={index} className="p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition">
+            <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+            <p className="text-gray-600">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Popular Restaurants */}
+      <div className="px-10 py-10">
+        <h2 className="text-2xl font-bold mb-6">Popular Restaurants</h2>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          {[1,2,3,4].map((item) => (
+            <div key={item} className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+              <img
+                src={`https://source.unsplash.com/400x300/?food,restaurant&sig=${item}`}
+                alt="food"
+                className="w-full h-40 object-cover"
+              />
+              <div className="p-4">
+                <h3 className="font-semibold">Restaurant {item}</h3>
+                <p className="text-gray-500 text-sm">Fast Food • ₹200 for one</p>
+                <p className="text-green-600 font-semibold mt-2">4.{item} ★</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-gray-100 text-center py-6 mt-10">
+        <p className="text-gray-600">© 2026 Zomato Clone. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
